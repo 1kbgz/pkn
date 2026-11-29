@@ -108,7 +108,7 @@ class List(RootModel):
     def sort(self, key=None, reverse=False):
         cast(list[Any], self._container).sort(key=key, reverse=reverse)
 
-    def copy(self):  # ty: ignore[invalid-method-override]  # Public API returns a list, not a model copy.
+    def copy(self):  # ty: ignore[incompatible-method-override]  # Public API returns a list, not a model copy.
         return self._container.copy()
 
     def __add__(self, other):
